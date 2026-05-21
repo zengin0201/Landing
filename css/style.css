@@ -46,7 +46,7 @@ html, body {
   transform: translateY(-9px) rotate(-45deg);
 }
 
-/* Затемнение фона */
+
 .overlay {
   position: fixed;
   top: 0;
@@ -64,6 +64,7 @@ html, body {
   display: block;
   opacity: 1;
 }
+
 
 .header {
   display: flex;
@@ -144,7 +145,7 @@ html, body {
   background: linear-gradient(to right, #385039, #2b4533);
 }
 
-
+/* Герой секция */
 .hero {
   padding: 0 5%;
   background-color: var(--black);
@@ -283,7 +284,6 @@ html, body {
   min-width: 300px;
   aspect-ratio: 1/1;
   background-image: url(../img/Shape-2.png);
-  /* Обновлен путь к картинке */
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
@@ -331,7 +331,6 @@ html, body {
   filter: brightness(0) invert(1);
 }
 
-/* Особенности */
 .feature {
   display: flex;
   flex-direction: column;
@@ -465,7 +464,7 @@ html, body {
   line-height: 1.5;
 }
 
-/* Статистика */
+
 .stat {
   display: flex;
   justify-content: center;
@@ -837,7 +836,6 @@ html, body {
   position: static;
 }
 
-/* Убрал странные отрицательные margin */
 .testimonial .frame {
   display: flex;
   flex-direction: column;
@@ -861,9 +859,6 @@ html, body {
   display: none;
 }
 
-/* Убрал лишний градиент, ломавший верстку */
-
-/* FAQ */
 .FAQ {
   display: flex;
   flex-direction: column;
@@ -967,7 +962,7 @@ html, body {
   object-fit: contain;
 }
 
-/* CTA */
+
 .CTA {
   display: flex;
   flex-direction: column;
@@ -1039,7 +1034,8 @@ html, body {
   font-weight: 500;
 }
 
-/* Footer */
+
+
 .footer {
   display: flex;
   flex-direction: column;
@@ -1052,6 +1048,7 @@ html, body {
 .footer .class {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
   flex-wrap: wrap;
   gap: 60px;
   width: 100%;
@@ -1062,6 +1059,7 @@ html, body {
 .footer .left {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
   gap: 40px;
   flex: 2;
   min-width: 300px;
@@ -1072,8 +1070,6 @@ html, body {
   display: flex;
   align-items: center;
   gap: 11px;
-  margin-bottom: 20px;
-  width: 100%;
 }
 
 .footer .vector {
@@ -1146,6 +1142,7 @@ html, body {
   border-bottom: 1px solid var(--gray-3);
   padding-bottom: 10px;
   width: 100%;
+  gap: 15px; 
 }
 
 .footer .your-email-address {
@@ -1171,18 +1168,25 @@ html, body {
   background-color: var(--green);
   border-radius: 50%;
   cursor: pointer;
+  flex-shrink: 0; 
+}
+
+.footer .arrow-narrow-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .footer .icon {
   width: 16px;
+  height: auto;
   filter: invert(1);
 }
 
 .footer .line {
-  display: none;
+  display: none; 
 }
 
-/* Заменен на border-bottom у content */
 .footer .footer-bottom {
   display: flex;
   justify-content: center;
@@ -1200,9 +1204,6 @@ html, body {
 }
 
 
-/* =========================================
-   АДАПТИВНОСТЬ (Медиазапросы) 
-   ========================================= */
 
 @media (max-width: 1024px) {
   .hero .content {
@@ -1294,12 +1295,17 @@ html, body {
 
   .footer .class {
     flex-direction: column;
-    gap: 40px;
+    gap: 50px;
   }
 
   .footer .left {
-    flex-direction: column;
-    gap: 30px;
+    gap: 40px;
+    width: 100%;
+  }
+
+  .footer .logo {
+    width: 100%; 
+    margin-bottom: 10px;
   }
 }
 
@@ -1324,6 +1330,11 @@ html, body {
 
   .testimonial .card {
     padding: 24px;
+  }
+
+  .footer .left {
+    flex-direction: column;
+    align-items: center;
   }
 
   .footer .quick-links {
